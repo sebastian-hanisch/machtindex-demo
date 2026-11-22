@@ -211,7 +211,7 @@ with tab_power:
             column_config={k: points_column(k) for k in ("Macht gegen Stimmanteil (Banzhaf)", "Macht gegen Stimmanteil (Shapley–Shubik)", "Banzhaf gegen Shapley–Shubik", "größte Abweichung eines Mitglieds")}
             | {k: percent_column(k) for k in ("Nullspieler", "Diktator", "Vetospieler")},
         )
-        st.caption("Abweichungen in Prozentpunkten (halbe Summe der Beträge); Nullspieler, Diktator und Vetospieler als Anteil der 200 Instanzen je Zelle (Vetospieler ohne Diktator).")
+        st.caption("Abweichungen in Prozentpunkten (Totalvariationsabstand, halbe Summe der Beträge); Nullspieler, Diktator und Vetospieler als Anteil der 200 Instanzen je Zelle (Vetospieler ohne Diktator).")
         show(verdict_generators(rows))
 
 # ---- Tab 2 ----------------------------------------------------------------------------------------------------------------------------------
@@ -254,16 +254,16 @@ with tab_quote:
 
 # ---- Tab 3 ----------------------------------------------------------------------------------------------------------------------------------
 with tab_indices:
-    st.markdown("Banzhaf zählt **Koalitionen**, Shapley–Shubik **Reihenfolgen**. Die **Werte** weichen ab, die **Rangordnung** der Mitglieder nie: das ist ein Satz für Gewichtsspiele.")
+    st.markdown("Banzhaf zählt **Koalitionen**, Shapley–Shubik **Reihenfolgen**. Die **Werte** weichen ab, die **Rangordnung** der Mitglieder nie: das ist ein Satz für gewichtete Abstimmungsspiele.")
     reversals, tie_vs_strict = E.rank_pairs(a.swings, a.pivots)
     show(verdict_indices(a, reversals, tie_vs_strict))
     st.plotly_chart(build_index_gap(a), width="stretch", key="gap_chart")
     st.caption("Positive Balken: Shapley–Shubik gibt dem Mitglied mehr Macht als Banzhaf.")
-    with st.expander("Satz und Beweisskizze: warum beide Indizes in Gewichtsspielen gleich ordnen"):
+    with st.expander("Satz und Beweisskizze: warum beide Indizes in gewichteten Abstimmungsspielen gleich ordnen"):
         st.markdown(T.RANK_THEOREM_MARKDOWN)
-    st.subheader("🔬 Experiment: Satz an allen kleinen Gewichtsspielen prüfen")
+    st.subheader("🔬 Experiment: Satz an allen kleinen gewichteten Abstimmungsspielen prüfen")
     st.caption("Aufgezählt werden alle nichtfallenden Gewichtsvektoren mit n = 3 bis 7 Mitgliedern und kleinen Gewichten (n = 3: bis 12, n = 4: bis 10, n = 5: bis 8, n = 6: bis 6, n = 7: bis 4), jeweils mit allen Quoten über der Hälfte.")
-    result = run_experiment("e_rank", "🔬 Satz prüfen", E.rank_theorem_enumeration, "Zählt alle kleinen Gewichtsspiele …")
+    result = run_experiment("e_rank", "🔬 Satz prüfen", E.rank_theorem_enumeration, "Zählt alle kleinen gewichteten Abstimmungsspiele …")
     if result:
         show(verdict_rank_theorem(result["games"], result["rank_differs"], result["values_differ"]))
     if a.weights == S.parse_weights(C.PRESETS["EU-Rat Nizza (nur Stimmbedingung)"]["weights"])[0]:
@@ -274,7 +274,7 @@ with tab_indices:
 
 # ---- Tab 4 ----------------------------------------------------------------------------------------------------------------------------------
 with tab_two:
-    st.markdown("Gelten **zwei Quoten zugleich** (zum Beispiel nach Fuhrpark **und** nach Umsatz müssen beide erreicht sein), ist das Spiel kein Gewichtsspiel mehr. Hier können Banzhaf und Shapley–Shubik die Mitglieder verschieden ordnen, im Gewichtsspiel mit einer Quote nicht.")
+    st.markdown("Gelten **zwei Quoten zugleich** (zum Beispiel nach Fuhrpark **und** nach Umsatz müssen beide erreicht sein), ist das Spiel kein gewichtetes Abstimmungsspiel mehr. Hier können Banzhaf und Shapley–Shubik die Mitglieder verschieden ordnen, im gewichteten Abstimmungsspiel mit einer Quote nicht.")
 
     def _reset_two():
         st.session_state["ts_w1"], st.session_state["ts_q1"] = C.SYSTEM_FLEET, C.SYSTEM_FLEET_QUOTA
@@ -495,7 +495,7 @@ with tab_board:
                                         "Abweichung der Macht (Shapley–Shubik)": 100 * r["d_shapley_shubik"], "Instanzen mit Diktator": r["dictators"], "Instanzen": r["count"]} for r in rows]),
                          hide_index=True, width="stretch",
                          column_config={k: points_column(k) for k in ("Abweichung der Sitze", "Abweichung der Macht (Banzhaf)", "Abweichung der Macht (Shapley–Shubik)")})
-        st.caption("Abweichungen vom Mitgliederanteil in Prozentpunkten (halbe Summe der Beträge), Mittel über die Instanzen; „Diktator“: ein Verband hat die ganze Macht (Shapley–Shubik gleich 1).")
+        st.caption("Abweichungen vom Mitgliederanteil in Prozentpunkten (Totalvariationsabstand, halbe Summe der Beträge), Mittel über die Instanzen; „Diktator“: ein Verband hat die ganze Macht (Shapley–Shubik gleich 1).")
         show(verdict_seats_series(result))
 
 st.markdown("---")

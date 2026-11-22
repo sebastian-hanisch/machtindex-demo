@@ -33,7 +33,7 @@ HOW_IT_WORKS_MARKDOWN = """
 | **Shapley–Shubik-Anteil** | Anteil der Reihenfolgen, in denen das Mitglied die Quote als Erstes erreicht | alle n! Reihenfolgen, Summe 100 % |
 | **Vetospieler** | ohne das Mitglied erreicht keine Koalition die Quote | alle Koalitionen |
 | **Nullspieler** | das Mitglied ist in keiner Koalition entscheidend (Macht 0, auch mit vielen Stimmen) | alle Koalitionen |
-| **Abweichung** | halbe Summe der Beträge der Unterschiede zweier Anteilsvektoren: der Anteil, der umverteilt werden müsste | Summe 100 %, Wert 0 bis 100 Prozentpunkte |
+| **Abweichung** | Totalvariationsabstand (englisch total variation distance), die halbe Summe der Beträge der Unterschiede zweier Anteilsvektoren: der Anteil, der umverteilt werden müsste | Summe 100 %, Wert 0 bis 100 Prozentpunkte |
 
 „Quote“ heißt hier Beschlussquote, nicht Trefferquote.
 """
@@ -52,7 +52,7 @@ ASSUMPTIONS_MARKDOWN = f"""
 
 **Bekannte Probleme und Unsicherheiten**
 - „Das Spenderparadox kommt bei Shapley–Shubik nie vor“ ist in dieser Demo eine **Zählung, kein Beweis**: in {DONOR_TRANSFERS_TEXT} vollständig aufgezählten Einzelübertragungen (n = 3 bis 6, kleine Gewichte) trat es bei Banzhaf {DONOR_CASES_B_TEXT}-mal auf und bei Shapley–Shubik {DONOR_CASES_S}-mal.
-- Der Satz, dass beide Indizes in jedem Gewichtsspiel gleich ordnen, ist eine eigene Beweisskizze (Tab Zwei Indizes) plus Aufzählung; er wurde nicht an einer Literaturstelle geprüft.
+- Der Satz, dass beide Indizes in jedem gewichteten Abstimmungsspiel gleich ordnen, ist eine eigene Beweisskizze (Tab Zwei Indizes) plus Aufzählung; er wurde nicht an einer Literaturstelle geprüft.
 - Alle Zufallsreihen sind Messungen an erzeugten Instanzen. Die Verteilungen und Parameter sind willkürlich gewählt; echte Genossenschaftsdaten wurden nicht verwendet.
 - Die Zeitangaben im Tab Zählen statt Aufzählen hängen an Rechner und Auslastung und sind kein Befund.
 - Die Gewichte der Pareto- und Lognormal-Erzeuger kommen über Potenz, Logarithmus, Kosinus und Exponentialfunktion der Rechenbibliothek; eine Rundungsabweichung zwischen Plattformen könnte ein Gewicht um 1 ändern und damit eine Zählung um einen Fall.
@@ -65,7 +65,7 @@ LIMITS_MARKDOWN = """
 | **Die Gewichte sind fest und bekannt.** | Verhandeln Mitglieder über Stimmen oder tauschen sie, ändert sich die Machtverteilung; die Paradoxa im Tab Paradoxa zeigen, dass weniger Stimmen nicht immer weniger Macht heißen. | Spieltheorie der Stimmen-Verhandlung; hier nur gezeigt, nicht gelöst |
 | **Alle Koalitionen oder alle Reihenfolgen sind gleich wahrscheinlich.** | Bilden sich Blöcke (feste Gruppen), ist der Owen-Wert die passende Erweiterung; im Expander Owen-Wert sieht man, dass ein Zusammenschluss dort nicht immer vorteilhaft ist. | Owen-Wert (Expander), Koalitionsbildung |
 | **Eine einzige Abstimmung mit einer Quote.** | Gelten zwei Quoten zugleich (Fuhrpark und Umsatz), ordnen die beiden Indizes erstmals verschieden (Tab Zwei Gewichtssysteme). | Tab Zwei Gewichtssysteme |
-| **Gewinn heißt 0 oder 1.** | Soll ein Beschluss einen Nutzen verteilen, braucht man Kern und Shapley-Wert für Nutzenspiele. Im Gewinnspiel ist der Kern nicht leer genau dann, wenn es ein Mitglied mit Veto gibt (gegen ein LP geprüft für n bis 5 und Gewichte bis 5). | `kern-demo`, `shapley-demo` |
+| **Gewinn heißt 0 oder 1.** | Soll ein Beschluss einen Nutzen verteilen, braucht man Kern und Shapley-Wert für Nutzenspiele. In einem einfachen Spiel ist der Kern nicht leer genau dann, wenn es ein Mitglied mit Veto gibt (gegen ein LP geprüft für n bis 5 und Gewichte bis 5). | `kern-demo`, `shapley-demo` |
 | **Sitze folgen den Mitgliedern.** | Das Sitzverteilungsverfahren verschiebt die Macht stärker als die Sitze (Tab Beirat). | `sitzverteilung-demo` (Verfahren), Tab Beirat (Macht) |
 | **Zählen ist billig.** | Die Zählung hängt an der Gewichtssumme: bei sehr großen oder reellen Gewichten braucht man ein Raster und verliert Genauigkeit (Tab Zählen statt Aufzählen). | Tab Zählen statt Aufzählen |
 """
@@ -80,9 +80,9 @@ NOT_IMPLEMENTED_MARKDOWN = """
 """
 
 RANK_THEOREM_MARKDOWN = r"""
-**Satz.** In einem Gewichtsspiel ordnen der Banzhaf- und der Shapley–Shubik-Index die Mitglieder **gleich**: das Mitglied $i$ steht bei dem einen Index genau dann vor $j$, wenn es auch bei dem anderen vor $j$ steht, und die beiden sind bei dem einen genau dann gleichauf, wenn sie es bei dem anderen sind. Die **Werte** der beiden Indizes dürfen trotzdem abweichen.
+**Satz.** In einem gewichteten Abstimmungsspiel ordnen der Banzhaf- und der Shapley–Shubik-Index die Mitglieder **gleich**: das Mitglied $i$ steht bei dem einen Index genau dann vor $j$, wenn es auch bei dem anderen vor $j$ steht, und die beiden sind bei dem einen genau dann gleichauf, wenn sie es bei dem anderen sind. Die **Werte** der beiden Indizes dürfen trotzdem abweichen.
 
-**Beweisskizze** (eigene Herleitung, nicht an einer Literaturstelle geprüft). Sei $w_i \ge w_j$ und $v$ das 0/1-Gewinnspiel. Dann gilt für jede Koalition $T$ ohne $i$ und $j$: $v(T \cup i) \ge v(T \cup j)$. Teilt man die Summen über alle Koalitionen danach, ob sie $j$ (bzw. $i$) enthalten, kürzen sich die Terme mit beiden Mitgliedern, und es bleibt
+**Beweisskizze** (eigene Herleitung, nicht an einer Literaturstelle geprüft). Sei $w_i \ge w_j$ und $v$ das einfache 0/1-Spiel. Dann gilt für jede Koalition $T$ ohne $i$ und $j$: $v(T \cup i) \ge v(T \cup j)$. Teilt man die Summen über alle Koalitionen danach, ob sie $j$ (bzw. $i$) enthalten, kürzen sich die Terme mit beiden Mitgliedern, und es bleibt
 
 $$\eta_i - \eta_j = 2 \sum_{T \subseteq N \setminus \{i,j\}} \bigl[ v(T \cup i) - v(T \cup j) \bigr]$$
 
@@ -92,7 +92,7 @@ Alle Summanden $v(T \cup i) - v(T \cup j)$ sind $\ge 0$ und hängen nicht vom In
 
 **Warum der Satz im Schnitt zweier Gewichtssysteme fällt:** dort kann $v(T \cup i) - v(T \cup j)$ je nach $T$ das Vorzeichen wechseln, und der Beweis greift nicht mehr. Ob die Indizes dann verschieden ordnen, zeigt die Messung im Tab Zwei Gewichtssysteme.
 
-**Was gemessen ist:** der Knopf unten zählt alle Gewichtsspiele einer festen Aufzählung (der Satz ist ein Beweis, die Aufzählung eine Gegenprobe des Codes).
+**Was gemessen ist:** der Knopf unten zählt alle gewichteten Abstimmungsspiele einer festen Aufzählung (der Satz ist ein Beweis, die Aufzählung eine Gegenprobe des Codes).
 """
 
 HARSANYI_MARKDOWN = r"""
@@ -148,7 +148,7 @@ Der Aufwand wächst mit $n^2 W$ (Größe mal Gewichtssumme), nicht mit $2^n$.
 
 $$\delta(a, b) = \frac{1}{2} \sum_{i \in N} \lvert a_i - b_i \rvert$$
 
-**Vetospieler und Kern.** Ein Mitglied $i$ hat ein Veto, wenn $W - w_i < q$. Im Gewinnspiel (Wert 1 für gewinnende Koalitionen) ist der Kern genau dann nicht leer, wenn es ein Mitglied mit Veto gibt.
+**Vetospieler und Kern.** Ein Mitglied $i$ hat ein Veto, wenn $W - w_i < q$. In einem einfachen Spiel (Wert 1 für gewinnende Koalitionen) ist der Kern genau dann nicht leer, wenn es ein Mitglied mit Veto gibt.
 
 **Modell oder Skizze?** Dies ist das vollständige Modell der Berechnung. Die Zufallsreihen der Experimente (Erzeuger, Seeds, Zellen) stehen in der README und im Code `mdx_experiments.py`.
 
