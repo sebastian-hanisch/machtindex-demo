@@ -12,7 +12,7 @@ DONOR_TRANSFERS_TEXT, DONOR_CASES_B_TEXT = th(DONOR_TRANSFERS), th(DONOR_CASES_B
 
 INTRO_MARKDOWN = """
 Eine **Spediteursgenossenschaft** entscheidet mit **Stimmgewichten** (hier: Zahl der Lkw im Fuhrpark) und einer **Beschlussquote**. Die Frage: **wie oft ist ein Mitglied das, ohne das kein Beschluss fällt, und wie weit weicht diese Macht vom Stimmanteil ab?**
-Gemessen wird die Macht mit zwei Indizes, dem **Banzhaf-Index** und dem **Shapley–Shubik-Index**. Stimmgewichte, Quote und Eigennutz sind **Modellannahmen**: Macht heißt hier „Wahrscheinlichkeit, das entscheidende Mitglied zu sein“, nicht Einfluss im Alltag.
+Gemessen wird die Macht mit zwei Indizes, dem **Banzhaf-Index** und dem **Shapley–Shubik-Index**. Stimmgewichte, Quote und Eigennutz sind **Modellannahmen**: Macht heißt hier, den Ausschlag zu geben (entscheidend zu sein), nicht Einfluss im Alltag.
 Die Demo gehört zur [Linie Koalitionen und Teilen](https://sebastianhanisch.net/konzepte-koalitionen-teilen.html). Den Shapley-Wert für Kosten einer Sammeltour zeigt die `shapley-demo`, die Verteilung von Sitzen auf Verbände die `sitzverteilung-demo`; hier geht es um die Macht, die Stimmen und Sitze verleihen.
 
 Weiter unten: die Kernfrage mit Urteil, sieben Tabs mit Experimenten (**🔬**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
@@ -41,18 +41,18 @@ HOW_IT_WORKS_MARKDOWN = """
 ASSUMPTIONS_MARKDOWN = f"""
 **Annahmen**
 - Die Genossenschaft beschließt mit **ganzzahligen Stimmgewichten** und einer **Quote**: ein Beschluss fällt, wenn die Gewichtssumme der Zustimmenden mindestens die Quote erreicht. Gewichte, Quote und Koalitionswerte sind Modellannahmen, keine Beobachtung.
-- **Macht** bedeutet „Wahrscheinlichkeit, das entscheidende Mitglied zu sein“ unter zwei Annahmen über das Abstimmungsverhalten: alle Koalitionen sind gleich wahrscheinlich (Banzhaf) oder alle Reihenfolgen des Beitritts (Shapley–Shubik). Reale Mitglieder stimmen nach Interessen ab.
+- **Macht** wird unter einer von zwei Annahmen über das Abstimmungsverhalten gemessen: alle Koalitionen gleich wahrscheinlich (Banzhaf) oder alle Reihenfolgen des Beitritts gleich wahrscheinlich (Shapley–Shubik). Der Shapley–Shubik-Anteil ist die Wahrscheinlichkeit, den Ausschlag zu geben. Der Banzhaf-Anteil ist das nicht: er teilt die Fälle eines Mitglieds durch die Fälle aller (die Wahrscheinlichkeit selbst ist das Penrose-Maß, Schwingzahl durch 2ⁿ⁻¹). Reale Mitglieder stimmen nach Interessen ab.
 - Jedes Mitglied hat **eine Stimme mit seinem Gewicht**, ohne Absprachen und ohne Stimmenthaltung; die Gewichte sind fest.
 
 **Grenzen**
 - Die Zählung per dynamischer Programmierung ist ganzzahlig und exakt bis n = {C.N_MAX} Mitglieder und Gewichtssumme {th(C.WEIGHT_SUM_MAX)}; darüber rechnet die App nicht. Reelle Gewichte brauchen ein Raster (Tab Zählen statt Aufzählen).
 - Die Zufallsreihen der Experimente ziehen Gewichte aus sechs festen Erzeugern mit je vier festen Zufalls-Seeds zu 50 Instanzen; andere Erzeuger oder Mitgliederzahlen können andere Zählungen ergeben.
-- Das Preset EU-Rat Nizza rechnet **nur die Stimmbedingung** (Schwelle 255 von 345 Stimmen); die weiteren Bedingungen der Beschlussregel (Mehrheit der Staaten, Bevölkerungsanteil) sind nicht modelliert. Die Gewichte und die Schwelle stimmen mit der Wikipedia-Seite „Voting in the Council of the European Union“ überein (Sekundärquelle, 2026-11-18 abgerufen); eine Primärquelle wurde nicht geprüft.
+- Das Preset EU-Rat Nizza rechnet **nur die Stimmbedingung** (Schwelle 255 von 345 Stimmen); die weiteren Bedingungen der Beschlussregel (Mehrheit der Staaten, Bevölkerungsanteil) sind nicht modelliert. Die Gewichte und die Schwelle stehen in Artikel 3 Absatz 3 des Protokolls (Nr. 36) über die Übergangsbestimmungen zu den EU-Verträgen in der konsolidierten Fassung von 2012 (EUR-Lex, 2026-12-26 abgerufen). Diese Zahlen gelten für die 27 Staaten ab 2007; mit dem Beitritt Kroatiens am 1. Juli 2013 kamen 7 Stimmen hinzu und die Schwelle stieg auf 260 von 352 Stimmen. Die Abstimmung mit diesen Gewichten galt bis zum 31. Oktober 2014.
 - Die Demo trifft keine Aussage über reale Gremien, rechtliche Beschlussregeln oder Anlageentscheidungen.
 
 **Bekannte Probleme und Unsicherheiten**
-- „Das Spenderparadox kommt bei Shapley–Shubik nie vor“ ist in dieser Demo eine **Zählung, kein Beweis**: in {DONOR_TRANSFERS_TEXT} vollständig aufgezählten Einzelübertragungen (n = 3 bis 6, kleine Gewichte) trat es bei Banzhaf {DONOR_CASES_B_TEXT}-mal auf und bei Shapley–Shubik {DONOR_CASES_S}-mal.
-- Der Satz, dass beide Indizes in jedem gewichteten Abstimmungsspiel gleich ordnen, ist eine eigene Beweisskizze (Tab Zwei Indizes) plus Aufzählung; er wurde nicht an einer Literaturstelle geprüft.
+- „Das Spenderparadox kommt bei Shapley–Shubik nie vor“ gilt allgemein (Argument dieser Demo): wer eine Stimme abgibt, während Quote und Gesamtgewicht bleiben, ist danach nur in Koalitionen entscheidend, in denen er es vorher schon war; die Zahl seiner entscheidenden Reihenfolgen steigt also nicht. Die Häufigkeit bei Banzhaf ist dagegen eine **Zählung** kleiner Fälle: in {DONOR_TRANSFERS_TEXT} vollständig aufgezählten Einzelübertragungen (n = 3 bis 6, kleine Gewichte) trat es bei Banzhaf {DONOR_CASES_B_TEXT}-mal auf und bei Shapley–Shubik {DONOR_CASES_S}-mal.
+- Dass beide Indizes in jedem gewichteten Abstimmungsspiel gleich ordnen, ist ein bekannter Satz (gewichtete Spiele sind vollständig bezüglich der Desirability-Relation, und beide Indizes folgen ihr: Freixas 2011); die Beweisskizze im Tab Zwei Indizes ist eine eigene Ausarbeitung, die Aufzählung eine Gegenprobe des Codes.
 - Alle Zufallsreihen sind Messungen an erzeugten Instanzen. Die Verteilungen und Parameter sind willkürlich gewählt; echte Genossenschaftsdaten wurden nicht verwendet.
 - Die Zeitangaben im Tab Zählen statt Aufzählen hängen an Rechner und Auslastung und sind kein Befund.
 - Die Gewichte der Pareto- und Lognormal-Erzeuger kommen über Potenz, Logarithmus, Kosinus und Exponentialfunktion der Rechenbibliothek; eine Rundungsabweichung zwischen Plattformen könnte ein Gewicht um 1 ändern und damit eine Zählung um einen Fall.
@@ -75,14 +75,14 @@ NOT_IMPLEMENTED_MARKDOWN = """
 - **Kern und Shapley-Wert für Kostenspiele** (Sammeltouren, Standorte, Zuordnung): `kern-demo`, `shapley-demo` und die weiteren Demos der Linie Koalitionen und Teilen.
 - **Doppelte Mehrheit als eigener Experimentierraum** (zum Beispiel Köpfe und Gewicht): nur der Schnitt zweier Gewichtssysteme im Tab Zwei Gewichtssysteme.
 - **Reale Gremien als Behauptung:** das Preset EU-Rat Nizza ist ein Rechenbeispiel der Stimmbedingung, kein Urteil über den Rat; Vergleichswerte aus der Literatur wurden nicht herangezogen.
-- **Normiertes Penrose-Maß, Johnston-Index, Deegan–Packel-Index** und weitere Machtindizes.
+- **Johnston-Index, Deegan–Packel-Index** und weitere Machtindizes.
 - **Reelle Gewichte ohne Raster, Enthaltungen, Absprachen und Interessen** der Mitglieder.
 """
 
 RANK_THEOREM_MARKDOWN = r"""
 **Satz.** In einem gewichteten Abstimmungsspiel ordnen der Banzhaf- und der Shapley–Shubik-Index die Mitglieder **gleich**: das Mitglied $i$ steht bei dem einen Index genau dann vor $j$, wenn es auch bei dem anderen vor $j$ steht, und die beiden sind bei dem einen genau dann gleichauf, wenn sie es bei dem anderen sind. Die **Werte** der beiden Indizes dürfen trotzdem abweichen.
 
-**Beweisskizze** (eigene Herleitung, nicht an einer Literaturstelle geprüft). Sei $w_i \ge w_j$ und $v$ das einfache 0/1-Spiel. Dann gilt für jede Koalition $T$ ohne $i$ und $j$: $v(T \cup i) \ge v(T \cup j)$. Teilt man die Summen über alle Koalitionen danach, ob sie $j$ (bzw. $i$) enthalten, kürzen sich die Terme mit beiden Mitgliedern, und es bleibt
+**Beweisskizze** (eigene Ausarbeitung; der Satz ist bekannt: gewichtete Spiele sind vollständig bezüglich der Desirability-Relation, und Shapley–Shubik- wie Banzhaf-Index folgen ihr, J. Freixas, *Ordinal equivalence of power indices*, Folien LSE 2011). Sei $w_i \ge w_j$ und $v$ das einfache 0/1-Spiel. Dann gilt für jede Koalition $T$ ohne $i$ und $j$: $v(T \cup i) \ge v(T \cup j)$. Teilt man die Summen über alle Koalitionen danach, ob sie $j$ (bzw. $i$) enthalten, kürzen sich die Terme mit beiden Mitgliedern, und es bleibt
 
 $$\eta_i - \eta_j = 2 \sum_{T \subseteq N \setminus \{i,j\}} \bigl[ v(T \cup i) - v(T \cup j) \bigr]$$
 
@@ -152,5 +152,5 @@ $$\delta(a, b) = \frac{1}{2} \sum_{i \in N} \lvert a_i - b_i \rvert$$
 
 **Modell oder Skizze?** Dies ist das vollständige Modell der Berechnung. Die Zufallsreihen der Experimente (Erzeuger, Seeds, Zellen) stehen in der README und im Code `mdx_experiments.py`.
 
-**Literatur.** Die Indizes gehen auf Banzhaf und auf Shapley und Shubik zurück; die Quellenangaben wurden hier nicht an den Originaltexten geprüft und sind deshalb nicht aufgeführt.
+**Literatur.** Die Indizes gehen auf Shapley und Shubik (1954) und auf Banzhaf (1965) zurück, die Wahrscheinlichkeit, entscheidend zu sein, auf Penrose (1946); zitiert nach D. S. Felsenthal und M. Machover, *A Priori Voting Power: What Is It All About?* (LSE, 2003). Dynamische Programme für die Indizes: T. und Y. Matsui, J. Oper. Res. Soc. Japan 43 (2000). Gleiche Rangordnung: J. Freixas, Folien LSE 2011. Kern und Veto: Y. Shoham und K. Leyton-Brown, *Multiagent Systems*, Satz 12.2.13.
 """

@@ -63,6 +63,6 @@ PRESET_HELP = {
     "Diktator": "Gewichte 5, 1, 1, 1 und Quote 5: das große Mitglied entscheidet allein, die anderen haben Macht 0.",
     "Spenderparadox": "Gewichte 1, 1, 1, 2, 4 und Quote 7. Gibt das Mitglied mit 4 Stimmen eine Stimme an das mit 2 ab, wächst sein Banzhaf-Anteil (Tab Paradoxa).",
     "Einstimmigkeit": "Gewichte 3, 3, 3, 1 und Quote 10 von 10: alle haben ein Veto und damit gleich viel Macht, auch das Mitglied mit nur 1 Stimme.",
-    "EU-Rat Nizza (nur Stimmbedingung)": "27 Gewichte des Vertrags von Nizza ab 2007 (Summe 345) mit der Schwelle 255. Modelliert ist nur diese Stimmbedingung, nicht die weiteren Bedingungen der Beschlussregel; die Gewichte stimmen mit einer Sekundärquelle (Wikipedia) überein.",
+    "EU-Rat Nizza (nur Stimmbedingung)": "27 Gewichte des Vertrags von Nizza ab 2007 (Summe 345) mit der Schwelle 255. Modelliert ist nur diese Stimmbedingung, nicht die weiteren Bedingungen der Beschlussregel; die Gewichte und die Schwelle stehen im Protokoll (Nr. 36) zu den EU-Verträgen (Fassung 2012, EUR-Lex); seit dem Beitritt Kroatiens 2013 waren es 352 Stimmen mit der Schwelle 260.",
     "Beirat: 40 Sitze nach Hamilton": "Acht Verbände, 40 Sitze nach Hamilton verteilt (Standardinstanz der Sitzverteilungs-Demo); beschlossen wird mit mehr als der Hälfte der Sitze. Der Tab Beirat vergleicht drei Verfahren.",
 }

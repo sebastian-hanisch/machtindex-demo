@@ -387,7 +387,8 @@ with tab_paradox:
             show(verdict_paradox_instance("new", f"Das alte Mitglied mit dem größten Zuwachs ({name(who)})", b0f[who], b1f[who], s0f[who], s1f[who]))
     st.markdown(f"**Vollständig aufgezählt** (alle nichtfallenden Gewichtsvektoren mit n = 3 bis 6 und kleinen Gewichten, alle Quoten über der Hälfte, alle Einzelübertragungen einer Stimme): "
                 f"unter {T.DONOR_TRANSFERS_TEXT} Übertragungen gewinnt der Geber bei Banzhaf Machtanteil in {T.DONOR_CASES_B_TEXT} Fällen, bei Shapley–Shubik in {T.DONOR_CASES_S}. "
-                "Das kleinste Beispiel ist das Preset „Spenderparadox“ (Gewichte 1, 1, 1, 2, 4; Quote 7; das Mitglied mit 4 Stimmen gibt eine an das mit 2 ab). Die Zählung ist kein Beweis.")
+                "Das kleinste Beispiel ist das Preset „Spenderparadox“ (Gewichte 1, 1, 1, 2, 4; Quote 7; das Mitglied mit 4 Stimmen gibt eine an das mit 2 ab). Bei Shapley–Shubik kann das allgemein nicht vorkommen: wer abgibt (Quote und Gesamtgewicht bleiben), ist danach nur in Koalitionen entscheidend, in denen er es vorher schon war. "
+                "Die Häufigkeit bei Banzhaf ist eine Zählung kleiner Fälle.")
     st.subheader("🔬 Experiment: Wie oft kommen die Paradoxa in Zufallsinstanzen vor?")
     st.caption("n = 6 Mitglieder (neues Mitglied: 6 alte), vier Erzeuger, Quote mehr als 1/2 und mehr als 2/3; je Zelle vier feste Zufalls-Seeds mit je 50 Instanzen.")
 
@@ -515,7 +516,7 @@ with st.expander("Harsanyi-Dividenden: die Zerlegung in Einstimmigkeitsspiele"):
 with st.expander("Owen-Wert: Zusammenschluss nicht immer vorteilhaft"):
     st.markdown("""
 Der **Owen-Wert** erweitert den Shapley-Wert um **Gruppen**: Mitglieder verhandeln erst in ihrer Gruppe, dann treten die Gruppen als Ganzes ein. Schließen sich zwei Gruppen zusammen, fragt man: bekommen sie danach zusammen mehr?
-Die Aussage „ein Zusammenschluss ist beim Owen-Wert immer vorteilhaft“ steht in Abschnitt 3.1 von arXiv 2304.10002 (Gómez-Rodríguez, Davila-Pena und Casas-Méndez, über die HTML-Fassung gelesen), das sich dort auf Vázquez-Brage u. a. (1997) beruft, für **Flughafenprobleme** mit Gruppen, ein Kostenspiel; die Arbeit von 1997 selbst wurde nicht gelesen. Hier gemessen, ob sie auch für ein **Abstimmungsspiel** gilt: Gewichte 1 bis 9, Quote über der Hälfte, zufällige Gruppen (aus Mustern wie 2 + 2 + 1 Mitglieder), zwei zufällige Gruppen werden zusammengelegt.
+Die Aussage „ein Zusammenschluss ist beim Owen-Wert immer vorteilhaft“ steht in Abschnitt 3.1 von arXiv 2304.10002 (Gómez-Rodríguez, Davila-Pena und Casas-Méndez, über die HTML-Fassung gelesen), das sich dort auf Vázquez-Brage u. a. (1997, danach zitiert) beruft, für **Flughafenprobleme** mit Gruppen, ein Kostenspiel. Hier gemessen, ob sie auch für ein **Abstimmungsspiel** gilt: Gewichte 1 bis 9, Quote über der Hälfte, zufällige Gruppen (aus Mustern wie 2 + 2 + 1 Mitglieder), zwei zufällige Gruppen werden zusammengelegt.
 Handbeispiel: bei einfacher Mehrheit mit drei Spielern und den Gruppen {1,2} und {3} ist der Owen-Wert (1/2, 1/2, 0), der Shapley-Wert 1/3 je Spieler.
 """)
     result = run_experiment("owen", "🔬 Zusammenschlüsse zählen", lambda: (E.owen_merge_series("vote", 6, 300), E.owen_merge_series("airport", 6, 300)), "Rechnet 600 Zusammenschlüsse mit exakten Brüchen …")

@@ -1,6 +1,6 @@
 """Owen-Wert: Shapley-Wert mit Gruppen (Vorverhandlung innerhalb von Gruppen), nur als Expander-Messung (Zusammenschluss zweier Gruppen).
 
-Zwei Rechenwege, die gegeneinander laufen: die geschlossene Formel (Owen 1977, aus dem Gedächtnis aufgeschrieben und hier gegen die Definition geprüft)
+Zwei Rechenwege, die gegeneinander laufen: die geschlossene Formel (Owen 1977, hier nach Gómez-Rodríguez u. a., arXiv 2304.10002, Abschn. 2.2; gegen die Definition geprüft)
 und die Definition als Mittel über alle Reihenfolgen, in denen jede Gruppe am Stück steht. Exakte Brüche."""
 
 import itertools
